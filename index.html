@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Saad — Full Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#EEF0F4;
+    --bg-raised:#FFFFFF;
+    --surface:#1A1F29;
+    --surface-2:#222937;
+    --ink:#1C2230;
+    --muted:#5B6472;
+    --line:#D7DBE3;
+    --indigo:#4653D6;
+    --indigo-soft:#E7E9FA;
+    --green:#2E9169;
+    --green-soft:#E1F2EA;
+    --amber:#C97F2A;
+    --font-display:'Space Grotesk', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.6;
+  }
+  a{ color:inherit; }
+  .wrap{ max-width:900px; margin:0 auto; padding:0 28px; }
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(238,240,244,0.86);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:60px; }
+  .nav-brand{ font-family:var(--font-mono); font-weight:600; font-size:14px; letter-spacing:0.02em; }
+  .nav-brand .dot{ color:var(--green); }
+  .nav-links{ display:flex; gap:22px; list-style:none; margin:0; padding:0; }
+  .nav-links a{
+    font-family:var(--font-mono); font-size:12.5px; text-decoration:none; color:var(--muted);
+    text-transform:lowercase; letter-spacing:0.02em; transition:color .15s;
+  }
+  .nav-links a:hover{ color:var(--indigo); }
+  .nav-links a:before{ content:'./'; color:var(--line); }
+
+  /* ---------- eyebrow / section label ---------- */
+  .eyebrow{
+    font-family:var(--font-mono); font-size:12.5px; color:var(--green);
+    display:flex; align-items:center; gap:8px; margin-bottom:14px; letter-spacing:0.01em;
+  }
+  .eyebrow:before{ content:'//'; color:var(--line); font-weight:600; }
+  section{ padding:76px 0; border-bottom:1px solid var(--line); }
+  section:last-of-type{ border-bottom:none; }
+  h2{ font-family:var(--font-display); font-size:28px; margin:0 0 28px 0; letter-spacing:-0.01em; }
+
+  /* ---------- hero / terminal ---------- */
+  .hero{ padding-top:64px; }
+  .hero-grid{ display:grid; grid-template-columns:1.05fr 0.95fr; gap:48px; align-items:center; }
+  .hero h1{
+    font-family:var(--font-display); font-size:42px; line-height:1.12; margin:0 0 16px 0;
+    letter-spacing:-0.015em;
+  }
+  .hero h1 .accent{ color:var(--indigo); }
+  .hero p.lede{ font-size:16.5px; color:var(--muted); max-width:46ch; margin:0 0 26px 0; }
+  .hero-actions{ display:flex; gap:12px; flex-wrap:wrap; }
+  .btn{
+    font-family:var(--font-mono); font-size:13px; padding:11px 18px; border-radius:6px;
+    text-decoration:none; display:inline-flex; align-items:center; gap:8px; border:1px solid transparent;
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:hover{ transform:translateY(-1px); }
+  .btn-primary{ background:var(--ink); color:#fff; }
+  .btn-primary:hover{ box-shadow:0 6px 16px rgba(28,34,48,0.25); }
+  .btn-ghost{ border-color:var(--line); color:var(--ink); background:transparent; }
+  .btn-ghost:hover{ border-color:var(--indigo); color:var(--indigo); }
+
+  .term{
+    background:var(--surface); border-radius:10px; overflow:hidden;
+    box-shadow:0 20px 48px rgba(20,24,33,0.28);
+    font-family:var(--font-mono); font-size:13.5px;
+  }
+  .term-bar{
+    display:flex; align-items:center; gap:7px; padding:10px 14px;
+    background:var(--surface-2); border-bottom:1px solid rgba(255,255,255,0.06);
+  }
+  .term-dot{ width:10px; height:10px; border-radius:50%; }
+  .term-dot.r{ background:#e0605a; } .term-dot.y{ background:#e0b04d; } .term-dot.g{ background:#4bb887; }
+  .term-title{ margin-left:8px; color:#8b94a6; font-size:12px; }
+  .term-body{ padding:18px 18px 22px 18px; color:#c6cbd6; min-height:230px; }
+  .term-line{ margin:0 0 9px 0; white-space:pre-wrap; }
+  .term-prompt{ color:var(--green); }
+  .term-path{ color:#7d90c9; }
+  .term-out{ color:#9aa2b1; }
+  .term-tag{ color:var(--amber); }
+  .caret{ display:inline-block; width:8px; height:15px; background:#c6cbd6; vertical-align:-2px; animation:blink 1s steps(1) infinite; }
+  @keyframes blink{ 50%{ opacity:0; } }
+  @media (prefers-reduced-motion: reduce){ .caret{ animation:none; } }
+
+  /* ---------- about / services ---------- */
+  .about-grid{ display:grid; grid-template-columns:1fr 1fr; gap:40px; }
+  .about-grid p{ color:var(--muted); margin:0 0 14px 0; }
+  .services-list{ list-style:none; margin:0; padding:0; display:grid; gap:0; }
+  .services-list li{
+    display:flex; align-items:baseline; gap:14px; padding:14px 0; border-bottom:1px solid var(--line);
+    font-size:15px;
+  }
+  .services-list li:first-child{ padding-top:0; }
+  .services-list li:last-child{ border-bottom:none; }
+  .services-list .idx{ font-family:var(--font-mono); font-size:12px; color:var(--muted); min-width:26px; }
+  .services-list strong{ font-family:var(--font-display); font-weight:600; }
+
+  /* ---------- projects ---------- */
+  .proj-card{
+    background:var(--bg-raised); border:1px solid var(--line); border-radius:10px;
+    padding:20px 22px; margin-bottom:16px; transition:border-color .15s, transform .15s;
+  }
+  .proj-card:hover{ border-color:var(--indigo); transform:translateY(-2px); }
+  .proj-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; }
+  .proj-hash{ font-family:var(--font-mono); font-size:12px; color:var(--muted); }
+  .proj-name{ font-family:var(--font-display); font-size:19px; font-weight:600; margin:2px 0 8px 0; }
+  .proj-status{
+    font-family:var(--font-mono); font-size:11px; color:var(--green); background:var(--green-soft);
+    padding:3px 9px; border-radius:20px; white-space:nowrap;
+  }
+  .proj-desc{ color:var(--muted); font-size:14.5px; margin:0 0 12px 0; }
+  .proj-tags{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+  .proj-tags span{
+    font-family:var(--font-mono); font-size:11.5px; color:var(--indigo); background:var(--indigo-soft);
+    padding:3px 9px; border-radius:5px;
+  }
+  .proj-links{ display:flex; gap:16px; }
+  .proj-links a{
+    font-family:var(--font-mono); font-size:12.5px; text-decoration:none; color:var(--ink);
+    border-bottom:1px solid var(--line); padding-bottom:1px;
+  }
+  .proj-links a:hover{ color:var(--indigo); border-color:var(--indigo); }
+
+  /* ---------- experience timeline ---------- */
+  .timeline{ position:relative; padding-left:26px; }
+  .timeline:before{ content:''; position:absolute; left:5px; top:6px; bottom:6px; width:1px; background:var(--line); }
+  .tl-item{ position:relative; margin-bottom:30px; }
+  .tl-item:last-child{ margin-bottom:0; }
+  .tl-item:before{
+    content:''; position:absolute; left:-26px; top:5px; width:9px; height:9px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--green);
+  }
+  .tl-date{ font-family:var(--font-mono); font-size:12px; color:var(--muted); margin-bottom:4px; }
+  .tl-role{ font-family:var(--font-display); font-size:17px; font-weight:600; margin:0 0 2px 0; }
+  .tl-org{ font-size:14px; color:var(--indigo); margin-bottom:8px; }
+  .tl-item ul{ margin:0; padding-left:18px; color:var(--muted); font-size:14.5px; }
+  .tl-item li{ margin-bottom:4px; }
+
+  /* ---------- education ---------- */
+  .edu-grid{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .edu-card{ border:1px solid var(--line); border-radius:10px; padding:18px 20px; background:var(--bg-raised); }
+  .edu-card .tl-date{ margin-bottom:6px; }
+  .edu-card .tl-role{ font-size:16px; }
+
+  /* ---------- contact ---------- */
+  .contact-term{ max-width:560px; }
+  .contact-rows{ display:grid; gap:10px; margin-top:18px; }
+  .contact-row{
+    display:flex; align-items:center; gap:10px; font-family:var(--font-mono); font-size:14px;
+  }
+  .contact-row a{ text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line); }
+  .contact-row a:hover{ color:var(--indigo); border-color:var(--indigo); }
+  .contact-row .k{ color:var(--muted); }
+
+  footer{ padding:30px 0 50px 0; text-align:center; }
+  footer p{ font-family:var(--font-mono); font-size:12px; color:var(--muted); margin:0; }
+
+  @media (max-width:760px){
+    .hero-grid, .about-grid, .edu-grid{ grid-template-columns:1fr; }
+    .hero h1{ font-size:32px; }
+    .nav-links{ gap:14px; }
+    section{ padding:56px 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <div class="nav-brand">saad<span class="dot">.</span>dev</div>
+    <ul class="nav-links">
+      <li><a href="#about">about</a></li>
+      <li><a href="#projects">projects</a></li>
+      <li><a href="#experience">experience</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Full-stack developer.<br>Ships things that <span class="accent">deploy.</span></h1>
+      <p class="lede">I'm Muhammad Saad — a Computer Science student and MERN stack developer based in Lahore. I build web apps end-to-end, from database to deployed URL.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">View projects</a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="term" id="termbox">
+      <div class="term-bar">
+        <span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span>
+        <span class="term-title">saad@portfolio — zsh</span>
+      </div>
+      <div class="term-body" id="termbody"></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">about</div>
+    <div class="about-grid">
+      <div>
+        <p>I'm a Computer Science student at the University of Education, Lahore, with hands-on experience shipping production MERN stack applications — not just coursework projects.</p>
+        <p>Across two internships at DevelopersHub Corporation, I built and deployed live platforms handling real authentication, dynamic data, and full user flows, and picked up a Best Performer award along the way.</p>
+        <p>Outside of client work, I explore AI integration and building small tools that solve real problems — like a website optimizer that scans a URL and returns an actionable performance report.</p>
+      </div>
+      <div>
+        <h2 style="font-size:16px; margin-bottom:14px; color:var(--muted); font-family:var(--font-mono); text-transform:lowercase;">services.txt</h2>
+        <ul class="services-list">
+          <li><span class="idx">01</span><span><strong>Full-stack web apps</strong> — React, Node.js, Express, MongoDB, start to finish.</span></li>
+          <li><span class="idx">02</span><span><strong>E-commerce builds</strong> — product management, checkout, full storefronts.</span></li>
+          <li><span class="idx">03</span><span><strong>REST API design</strong> — clean, documented, integration-ready.</span></li>
+          <li><span class="idx">04</span><span><strong>AI feature integration</strong> — Gemini API-powered tools and features.</span></li>
+          <li><span class="idx">05</span><span><strong>Bug fixes & maintenance</strong> — for existing apps that need a steady hand.</span></li>
+          <li><span class="idx">06</span><span><strong>Deployment</strong> — Vercel setup, from repo to live URL.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow">git log --projects</div>
+    <h2>Featured work</h2>
+
+    <div class="proj-card">
+      <div class="proj-top">
+        <div>
+          <div class="proj-hash">commit a3f9c2d</div>
+          <div class="proj-name">Business Nexus</div>
+        </div>
+        <span class="proj-status">● live</span>
+      </div>
+      <p class="proj-desc">A full-stack platform connecting investors and entrepreneurs, with complete user authentication and dynamic, database-driven profiles.</p>
+      <div class="proj-tags"><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span></div>
+      <div class="proj-links">
+        <a href="https://business-nexus-pk.vercel.app/" target="_blank" rel="noopener">→ live demo</a>
+        <a href="https://github.com/Mughal751/Business-Nexus" target="_blank" rel="noopener">→ source</a>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-top">
+        <div>
+          <div class="proj-hash">commit 7e1b4f0</div>
+          <div class="proj-name">ShopZone</div>
+        </div>
+        <span class="proj-status">● live</span>
+      </div>
+      <p class="proj-desc">End-to-end e-commerce application — product catalog, browsing, cart, and checkout, deployed as a working store.</p>
+      <div class="proj-tags"><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span></div>
+      <div class="proj-links">
+        <a href="https://shopzone-pk.vercel.app/" target="_blank" rel="noopener">→ live demo</a>
+        <a href="https://github.com/Mughal751/ecommerce-fullstack-design" target="_blank" rel="noopener">→ source</a>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-top">
+        <div>
+          <div class="proj-hash">commit c02a91d</div>
+          <div class="proj-name">AI Website Optimizer</div>
+        </div>
+        <span class="proj-status">● shipped</span>
+      </div>
+      <p class="proj-desc">A solo tool that scans any URL and uses the Gemini API to generate a performance score, a visual breakdown, and prioritized improvement suggestions.</p>
+      <div class="proj-tags"><span>JavaScript</span><span>Gemini API</span></div>
+      <div class="proj-links">
+        <a href="https://github.com/Mughal751/ai-website-optimizer" target="_blank" rel="noopener">→ source</a>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-top">
+        <div>
+          <div class="proj-hash">commit 5d8e2ba</div>
+          <div class="proj-name">The Archivist's Trial</div>
+        </div>
+        <span class="proj-status">● shipped</span>
+      </div>
+      <p class="proj-desc">An antique-styled, self-contained quiz app — multiple categories, difficulty levels, streak bonuses, and a localStorage leaderboard.</p>
+      <div class="proj-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+      <div class="proj-links">
+        <a href="https://github.com/Mughal751/Quiz-App" target="_blank" rel="noopener">→ source</a>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:26px;">
+      <a class="btn btn-ghost" href="https://github.com/Mughal751?tab=repositories" target="_blank" rel="noopener">→ see all repositories</a>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow">work history</div>
+    <h2>Experience</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">Jun 2026 — Jul 2026</div>
+        <div class="tl-role">Full Stack Development Intern</div>
+        <div class="tl-org">DevelopersHub Corporation · Remote</div>
+        <ul>
+          <li>Completed a 6-week virtual internship specializing in MERN stack development.</li>
+          <li>Built and deployed Business Nexus and ShopZone as live, production applications on Vercel.</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Jun 2025 — Jul 2025</div>
+        <div class="tl-role">Data & Business Tools Intern</div>
+        <div class="tl-org">DevelopersHub Corporation</div>
+        <ul>
+          <li>Worked hands-on with industry-standard tools for data-driven business decisions.</li>
+          <li>Received the Best Performer award for internship performance.</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Sep 2022 — Nov 2022</div>
+        <div class="tl-role">IT Support & Data Analysis Intern</div>
+        <div class="tl-org">ITBeam · Lahore</div>
+        <ul>
+          <li>Assisted with IT support and data analysis on real-time projects alongside industry professionals.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="eyebrow">education</div>
+    <h2>Education</h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="tl-date">Aug 2023 — Jul 2027</div>
+        <div class="tl-role">BS, Computer Science</div>
+        <div class="tl-org">University of Education, Lahore</div>
+      </div>
+      <div class="edu-card">
+        <div class="tl-date">Sep 2020 — Aug 2022</div>
+        <div class="tl-role">Intermediate, Science</div>
+        <div class="tl-org">Government College University (GCU), Lahore</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="eyebrow">contact</div>
+    <h2>Let's work together</h2>
+    <p style="color:var(--muted); max-width:52ch; margin-top:-10px;">Have a project in mind — a web app, an e-commerce build, or something that needs an AI feature? I usually reply within a few hours.</p>
+    <div class="contact-rows">
+      <div class="contact-row"><span class="k">email</span> <a href="mailto:m81327913@gmail.com">m81327913@gmail.com</a></div>
+      <div class="contact-row"><span class="k">phone</span> <a href="tel:+923706072971">0370-6072971</a></div>
+      <div class="contact-row"><span class="k">github</span> <a href="https://github.com/Mughal751" target="_blank" rel="noopener">github.com/Mughal751</a></div>
+      <div class="contact-row"><span class="k">linkedin</span> <a href="https://www.linkedin.com/in/muhammad-saad-mg751" target="_blank" rel="noopener">/in/muhammad-saad-mg751</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>built by Muhammad Saad · Lahore, Pakistan · © 2026</p>
+</footer>
+
+<script>
+(function(){
+  var lines = [
+    {p:true, text:"whoami"},
+    {out:"Muhammad Saad — Full Stack (MERN) Developer"},
+    {p:true, text:"cat status.txt"},
+    {out:"open to remote work & freelance projects"},
+    {p:true, text:"ls skills/"},
+    {tag:"react.js  node.js  express  mongodb  gemini-api"}
+  ];
+  var body = document.getElementById('termbody');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function renderStatic(){
+    var html = '';
+    lines.forEach(function(l){
+      if(l.p){ html += '<p class="term-line"><span class="term-prompt">➜</span> <span class="term-path">~/portfolio</span> ' + l.text + '</p>'; }
+      else if(l.out){ html += '<p class="term-line term-out">' + l.out + '</p>'; }
+      else if(l.tag){ html += '<p class="term-line term-tag">' + l.tag + '</p>'; }
+    });
+    html += '<p class="term-line"><span class="term-prompt">➜</span> <span class="term-path">~/portfolio</span> <span class="caret"></span></p>';
+    body.innerHTML = html;
+  }
+
+  if(reduce){ renderStatic(); return; }
+
+  var li = 0;
+  function typeLine(){
+    if(li >= lines.length){
+      body.innerHTML += '<p class="term-line"><span class="term-prompt">➜</span> <span class="term-path">~/portfolio</span> <span class="caret"></span></p>';
+      return;
+    }
+    var l = lines[li];
+    if(l.out){
+      body.innerHTML += '<p class="term-line term-out">' + l.out + '</p>';
+      li++; setTimeout(typeLine, 220);
+      return;
+    }
+    if(l.tag){
+      body.innerHTML += '<p class="term-line term-tag">' + l.tag + '</p>';
+      li++; setTimeout(typeLine, 220);
+      return;
+    }
+    var i = 0;
+    var p = document.createElement('p');
+    p.className = 'term-line';
+    p.innerHTML = '<span class="term-prompt">➜</span> <span class="term-path">~/portfolio</span> <span class="typed"></span><span class="caret"></span>';
+    body.appendChild(p);
+    var typedSpan = p.querySelector('.typed');
+    var caret = p.querySelector('.caret');
+    var iv = setInterval(function(){
+      typedSpan.textContent += l.text[i];
+      i++;
+      if(i >= l.text.length){
+        clearInterval(iv);
+        caret.remove();
+        li++;
+        setTimeout(typeLine, 260);
+      }
+    }, 38);
+  }
+  typeLine();
+})();
+</script>
+
+</body>
+</html>
